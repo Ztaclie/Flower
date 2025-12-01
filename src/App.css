@@ -4,7 +4,67 @@ html, body {
     margin: 0;
     width: 100%;
     height: 100%;
-    background: linear-gradient(135deg, #FFE5B4 0%, #FFDAB9 50%, #FFE4E1 100%);
+    background: 
+        radial-gradient(circle at 20% 50%, rgba(255, 182, 193, 0.4) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(255, 192, 203, 0.4) 0%, transparent 50%),
+        radial-gradient(circle at 40% 20%, rgba(255, 228, 225, 0.4) 0%, transparent 50%),
+        linear-gradient(
+            135deg,
+            #FFE5B4 0%,
+            #FFDAB9 25%,
+            #FFE4E1 50%,
+            #FFB6C1 75%,
+            #FFC0CB 100%
+        );
+    background-size: 
+        300% 300%,
+        300% 300%,
+        300% 300%,
+        400% 400%;
+    background-position:
+        0% 0%,
+        100% 100%,
+        50% 50%,
+        0% 50%;
+    animation: gradientAnimation 20s ease infinite;
+}
+
+@keyframes gradientAnimation {
+    0% {
+        background-position: 
+            0% 0%,
+            100% 100%,
+            50% 50%,
+            0% 50%;
+    }
+    25% {
+        background-position: 
+            100% 50%,
+            0% 50%,
+            100% 0%,
+            50% 50%;
+    }
+    50% {
+        background-position: 
+            100% 100%,
+            0% 0%,
+            50% 100%,
+            100% 50%;
+    }
+    75% {
+        background-position: 
+            50% 100%,
+            50% 0%,
+            0% 50%,
+            50% 0%;
+    }
+    100% {
+        background-position: 
+            0% 0%,
+            100% 100%,
+            50% 50%,
+            0% 50%;
+    }
 }
 
 #root {
