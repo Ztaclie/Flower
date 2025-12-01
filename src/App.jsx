@@ -32,23 +32,26 @@ class Flower {
   draw(ctx, width, height) {
     const pixelX = this.x * width
     const pixelY = this.y * height
-    const stemBaseY = pixelY + this.stemLength
+    const stemBaseY = height // Start from bottom of screen
+    const actualStemLength = height - pixelY // Distance from bottom to flower
 
-    // Draw stem first (grows from bottom)
-    const stemProgress = Math.min(this.age / 0.2, 1) // stem grows in 0.2s
+    // Draw stem first (grows from bottom upward)
+    const stemProgress = Math.min(this.age / 0.3, 1) // stem grows in 0.3s
     if (stemProgress > 0) {
       ctx.save()
       ctx.strokeStyle = `rgb(${20 + this.randomSeed * 150}, ${150 + this.randomSeed * 50}, ${50 + this.randomSeed * 50})`
       ctx.lineWidth = 3
       ctx.lineCap = 'round'
+      ctx.lineJoin = 'round'
       
-      const currentStemLength = this.stemLength * stemProgress
-      const stemEndY = pixelY + currentStemLength
+      // Calculate current stem end position (grows from bottom up)
+      const currentStemLength = actualStemLength * stemProgress
+      const stemEndY = stemBaseY - currentStemLength
       
-      // Slight curve in stem
+      // Slight curve in stem for natural look
       ctx.beginPath()
       ctx.moveTo(pixelX, stemBaseY)
-      const controlX = pixelX + Math.sin(this.angle) * 10
+      const controlX = pixelX + Math.sin(this.angle) * (actualStemLength * 0.1)
       const controlY = stemBaseY - currentStemLength / 2
       ctx.quadraticCurveTo(controlX, controlY, pixelX, stemEndY)
       ctx.stroke()
