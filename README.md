@@ -18,38 +18,43 @@ An interactive web application that creates beautiful animated flowers on a canv
 
 ## Technology Stack
 
+- **React** (v18.2.0) - UI library and component framework
+- **Vite** - Fast build tool and development server
 - **Three.js** (v0.133.1) - WebGL rendering library
 - **GLSL Shaders** - Custom fragment and vertex shaders for flower rendering
-- **Vanilla JavaScript** (ES6 modules) - No build step required
 - **HTML5 Canvas** - WebGL rendering surface
 
 ## Getting Started
 
 ### Prerequisites
 
+- **Node.js** (v16 or higher) and **npm** (or **yarn**)
 - A modern web browser with WebGL support
-- A local web server (for development)
 
 ### Installation
 
 1. Clone or download this repository
-2. Serve the files using a local web server. You can use:
-
-   **Python 3:**
+2. Install dependencies:
    ```bash
-   python -m http.server 8000
+   npm install
    ```
-
-   **Node.js (with http-server):**
+3. Start the development server:
    ```bash
-   npx http-server
+   npm run dev
    ```
+4. Open your browser and navigate to the URL shown in the terminal (typically `http://localhost:5173`)
 
-   **VS Code Live Server:**
-   - Install the "Live Server" extension
-   - Right-click on `index.html` and select "Open with Live Server"
+### Building for Production
 
-3. Open your browser and navigate to `http://localhost:8000` (or the port your server uses)
+To create a production build:
+```bash
+npm run build
+```
+
+The built files will be in the `dist` directory. To preview the production build:
+```bash
+npm run preview
+```
 
 ### Usage
 
@@ -61,10 +66,17 @@ An interactive web application that creates beautiful animated flowers on a canv
 
 ```
 FlowerV2/
-├── index.html      # Main HTML file with shader code
-├── main.js         # Three.js setup and interaction logic
-├── main.css        # Styling and layout
-└── README.md       # This file
+├── src/
+│   ├── App.jsx              # Main React component with Three.js setup
+│   ├── App.css              # Component styles
+│   ├── main.jsx             # React entry point
+│   └── shaders/
+│       ├── fragmentShader.js  # GLSL fragment shader
+│       └── vertexShader.js    # GLSL vertex shader
+├── index.html               # HTML entry point
+├── package.json             # Dependencies and scripts
+├── vite.config.js          # Vite configuration
+└── README.md               # This file
 ```
 
 ## How It Works
