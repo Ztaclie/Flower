@@ -1,4 +1,4 @@
-# FlowerV2 🌸
+# Flower 🌸
 
 An interactive web application that creates beautiful animated flowers on a canvas. Click anywhere on the screen to watch flowers grow with procedurally generated stems, petals, and colors.
 
@@ -47,11 +47,13 @@ An interactive web application that creates beautiful animated flowers on a canv
 ### Building for Production
 
 To create a production build:
+
 ```bash
 npm run build
 ```
 
 The built files will be in the `dist` directory. To preview the production build:
+
 ```bash
 npm run preview
 ```
@@ -111,4 +113,3 @@ This project is open source and available for personal and educational use.
 ## Credits
 
 Built with Three.js and custom GLSL shaders for procedural flower generation.
-

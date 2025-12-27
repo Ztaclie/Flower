@@ -48,12 +48,25 @@ class Flower {
       const currentStemLength = actualStemLength * stemProgress
       const stemEndY = stemBaseY - currentStemLength
       
-      // Slight curve in stem for natural look
+      // Create natural curved stem with multiple control points
+      // Use random seed for consistent but varied curves
+      const curveAmount = (this.randomSeed - 0.5) * 40 // -20 to +20 pixels
+      const curveDirection = Math.sin(this.randomSeed * Math.PI * 2) // Random direction
+      
+      // Create a more organic curve using bezier curve with two control points
       ctx.beginPath()
       ctx.moveTo(pixelX, stemBaseY)
-      const controlX = pixelX + Math.sin(this.angle) * (actualStemLength * 0.1)
-      const controlY = stemBaseY - currentStemLength / 2
-      ctx.quadraticCurveTo(controlX, controlY, pixelX, stemEndY)
+      
+      // First control point (lower third) - slight curve
+      const control1X = pixelX + curveDirection * curveAmount * 0.3
+      const control1Y = stemBaseY - currentStemLength * 0.33
+      
+      // Second control point (upper third) - more curve toward flower
+      const control2X = pixelX + curveDirection * curveAmount * 0.7
+      const control2Y = stemBaseY - currentStemLength * 0.67
+      
+      // End point at flower position
+      ctx.bezierCurveTo(control1X, control1Y, control2X, control2Y, pixelX, stemEndY)
       ctx.stroke()
       ctx.restore()
     }
